@@ -2,6 +2,10 @@
 
 A pocket strength coach. IronFlow tells you what to lift today and how heavy, then updates your numbers from what you actually logged.
 
+**Live:** https://ironflow-1cf38.web.app
+
+<img width="1316" alt="IronFlow start screen" src="https://github.com/user-attachments/assets/b09c2802-3ec9-4da1-ac10-ffb2555b4620" />
+
 ## Features
 
 - **Onboarding:** goal (strength, hypertrophy or fitness), experience level, units, session length, available equipment
@@ -40,27 +44,6 @@ src/firebase.ts     Firebase setup
 firestore.rules     Per-user access rules and field validation
 ```
 
-## TODO
+## Roadmap
 
-The plan is to rebuild IronFlow as an Expo (React Native) app with an Azure-hosted API. The full plan is in [docs/build-plan.md](docs/build-plan.md).
-
-### Fixes in the current web app
-- [ ] Working weight always rounds to 2.5, even for users who chose lbs (`calculateTrainingWeight`)
-- [ ] `WORKOUT_PLANS` in `types.ts` (A = squat, bench, row) disagrees with `generateWorkoutPlan` (A = squat, then OHP). Keep one source of truth.
-- [ ] `WorkoutSession` calls `generateWorkoutPlan` without the bodyweight flag, so bodyweight mode can show barbell lifts
-- [ ] Remove the unused `@google/genai` dependency and the AI Studio leftovers (`metadata.json`, `GEMINI_API_KEY` in `.env.example`)
-- [ ] Split `App.tsx` (about 2,500 lines) into one file per screen
-- [ ] Add unit tests for `src/lib/utils.ts` (Vitest)
-- [ ] Code-split the bundle (Vite warns about a chunk over 500 kB)
-- [x] Deploy to Firebase Hosting: https://ironflow-1cf38.web.app
-
-### Expo port
-- [ ] Move `src/lib/utils.ts` and `src/types.ts` into a shared `packages/domain` with tests
-- [ ] Create the Expo app (TypeScript, Expo Router) and rebuild the screens with React Native components
-- [ ] Offline-first storage with `expo-sqlite`, synced when online
-- [ ] Replace popup Google sign-in with native sign-in, and keep tokens in `expo-secure-store`
-- [ ] Charts with a React Native chart library (Recharts is web-only)
-- [ ] Rest timer that keeps running in the background, with a local notification when rest ends
-- [ ] Node.js API on Azure App Service with Azure Database for PostgreSQL (see the build plan)
-- [ ] GitHub Actions CI and an EAS Build Android APK attached to each release
-- [ ] README screenshots and an APK download link
+Known bugs and planned work are tracked in [Issues](https://github.com/altechemist/iron_flow/issues), including the planned [Expo (React Native) port](https://github.com/altechemist/iron_flow/issues/8). The full plan is in [docs/build-plan.md](docs/build-plan.md).
